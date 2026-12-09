@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-024903-3A3E-CiglerCentralTrinomialHankelConjecture32",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $m\\ge0$, does there exist a polynomial $U_m(x,t,s)\\in\\mathbb Q(t,s)[x]$ such that\n$$\nD_m(x,t,s)=\\frac{U_m(x,t,s)}{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{0,m-2j}(s^jx,t,s)^{1+j(m-j)}}\n$$\nand, for each $m>0$, its degree is exactly\n$$\n\\deg_x U_m=\\binom m3+\\binom{m-1}2+m+1=\\frac{m^3-m+12}{6}\\,?\n$$\nThe quotient is taken in $\\mathbb Q(t,s)[[x]]$. The prescribed denominator has constant coefficient $1$ and degree $(m^3+5m+6)/6$. The identity fixes $U_m(0,t,s)=1$. At $m=0$ it gives $D_0=1/(1-x)$ and $U_0=1$.",
+          "title": "Cigler’s Conjecture 3.2 on Hankel series of weighted central trinomial coefficients",
+          "value": "The prescribed denominator encodes a linear recurrence for the normalized shifted Hankel determinants of weighted central trinomial coefficients. The exact numerator degree specifies where the finite support of the product ends."
+        },
+        "zh": {
+          "statement": "是否对每个 $m\\ge0$ 都存在多项式 $U_m(x,t,s)\\in\\mathbb Q(t,s)[x]$，使\n$$\nD_m(x,t,s)=\\frac{U_m(x,t,s)}{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{0,m-2j}(s^jx,t,s)^{1+j(m-j)}}\n$$\n且对每个 $m>0$，其次数恰为\n$$\n\\deg_x U_m=\\binom m3+\\binom{m-1}2+m+1=\\frac{m^3-m+12}{6}\\,?\n$$\n商在 $\\mathbb Q(t,s)[[x]]$ 中解释。指定分母的常数系数为 $1$，次数为 $(m^3+5m+6)/6$。该恒等式确定 $U_m(0,t,s)=1$。当 $m=0$ 时，式子给出 $D_0=1/(1-x)$ 及 $U_0=1$.",
+          "title": "Cigler 关于加权中心三项式系数的 Hankel 生成级数的猜想 3.2",
+          "value": "指定分母给出了加权中心三项式系数的归一化移位 Hankel 行列式的线性递推。精确的分子次数确定生成级数与该分母相乘后的最高非零项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "arXiv:2204.09910v4, §3.2, p. 13, Conjecture 3.2, equation (3.14) and the exact numerator degree below it.",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler gives the moment identities, the unshifted determinant evaluation and the normalization on p. 12, and poses the product and exact degree formula as Conjecture 3.2 on p. 13.",
+        "revision": "a5c5722553bcd6cfde12a2287b04b6094c82a159",
+        "sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f"
+      },
+      "state": "preparing",
+      "target_digest": "1fc30a24eb5b74abbd78f9fc739151247f6a0e69c4b041ab1c9fc8fd69f2a11e"
+    }
+  }
 }
