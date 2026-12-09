@@ -24,6 +24,30 @@
           "value": "指定分母给出了加权中心三项式系数的归一化移位 Hankel 行列式的线性递推。精确的分子次数确定生成级数与该分母相乘后的最高非零项。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty determinant is 1 at positive shifts. Cigler sets d₀(0)=1/2. At zero shift the numerator is 1, and the degree requirement starts at shift one. The denominator has a linear middle factor at every even shift.",
+        "correspondence": {
+          "conclusion": "The specified product times the normalized series equals a polynomial with the exact displayed degree for each positive shift.",
+          "correspondence": "Interpret the weights as the two polynomial generators in their fraction field. The invertible constant coefficient of the denominator makes multiplication equivalent to formal division.",
+          "definitions": "Equations (3.11)–(3.13) define the unrestricted moments, Hankel determinants and normalized series. Equations (3.7)–(3.9) supply their denominator factors.",
+          "hypotheses": "All natural shifts m and determinant sizes n. The exact-degree condition applies to positive shifts m. The two weights are generic indeterminates.",
+          "reviewer": "site-review-sp3JZwvHGk6RssdQ2MwgmOrOldWeRvXkm7bOB8zyElI",
+          "scope": "The complete conjunction in Conjecture 3.2. The same paper separately gives restricted-path Conjecture 3.1 and specialized central-binomial Conjecture 3.3.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §3.2, p. 13, Conjecture 3.2, equation (3.14) and the exact-degree assertion below it."
+        },
+        "dependencies": "The frozen target uses Mathlib for determinants, the fraction ring and formal power series. The independently compiled disproof imports the frozen Target and Mathlib tactics.",
+        "domains": "Natural shifts and sizes, matrices indexed by Fin n, and polynomials and formal power series in x over Q(t,s).",
+        "evidence": {
+          "audit_sha256": "79eea353cb9e618c99d4961463bfac077b0a19635c8aee197d9655d78f010f9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b39dcdcd9cd7d6ad1fd29bffcc0cbcdb3a9875bc2f4c11e5034635e8ea958f2"
+        },
+        "nonvacuity": "Both indeterminates exist in the fraction field, 2d₀(n) is nonzero, and the fixed denominator is a unit in the formal series ring. The refutation uses m=1 with no specialization of the weights.",
+        "preparer": "site-publication-a5c5722553bcd6cfde12a2287b04b6094c82a159",
+        "reviewer": "site-review-sp3JZwvHGk6RssdQ2MwgmOrOldWeRvXkm7bOB8zyElI",
+        "source_sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f",
+        "target_digest": "1fc30a24eb5b74abbd78f9fc739151247f6a0e69c4b041ab1c9fc8fd69f2a11e"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "a5c5722553bcd6cfde12a2287b04b6094c82a159",
         "sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1fc30a24eb5b74abbd78f9fc739151247f6a0e69c4b041ab1c9fc8fd69f2a11e"
     }
   }
