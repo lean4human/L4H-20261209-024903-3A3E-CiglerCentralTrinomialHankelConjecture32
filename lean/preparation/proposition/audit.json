@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal series variable x is separate from both weights, including in the factor at shift zero.",
+      "clause": "generic-coefficients",
+      "conclusion": "The coefficient field is the rational function field Q(t,s).",
+      "definitions": "The inner variable represents t via the outer constant embedding. The outer variable represents s.",
+      "dependencies": "Polynomial.C embeds the inner variable as an outer constant, and FractionRing embeds the two-variable polynomial domain into its fraction field.",
+      "hypotheses": "Both weights stay generic throughout the identity and degree calculation, so neither weight is assigned a numerical value.",
+      "nonvacuity": "The polynomial ring on two independent generators is an integral domain, and the image of its outer generator s stays nonzero in the fraction field.",
+      "quantifiers": "The two weights t and s are independent indeterminates in the coefficient field for every determinant size and shift.",
+      "scope_and_credit": "The generic weights are inherited from §3.1 and §3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 only j=0 contributes. Both binomial coefficients and both weight powers then equal one.",
+      "clause": "unrestricted-moments",
+      "conclusion": "The summand gives exactly the weighted count in (3.11), also the degree-n coefficient of the nth power of 1+tz+sz².",
+      "definitions": "A bridge has j up-steps and j down-steps. Choose the 2j nonhorizontal positions and then the j down-step positions, leaving n−2j horizontal steps.",
+      "dependencies": "Finset.range enumerates the nonnegative indices through floor(n/2), and Nat.choose counts the choices of nonhorizontal and down-step positions.",
+      "hypotheses": "Integer heights are unrestricted, and step weights are 1, s, t for up, down and horizontal steps.",
+      "nonvacuity": "The first positive moments are t and t²+2s. The latter has one horizontal-horizontal path and two paths with one up and one down step.",
+      "quantifiers": "For every natural length n, the summation index j runs from zero through floor(n/2), inclusive.",
+      "scope_and_credit": "Cigler’s equations (3.11) and (3.12), p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero at a positive shift gives the empty determinant 1. The exceptional pair (0,0) gives 1/2.",
+      "clause": "shifted-determinants",
+      "conclusion": "The matrix entry T at m+i+j gives exactly the shifted determinant of §3.2 for every positive size.",
+      "definitions": "Both matrices use row and column indices 0 through n−1, with entry T at index m+i+j.",
+      "dependencies": "Matrix.of builds the matrix on Fin n and Matrix.det gives the ordinary determinant, with value one on Fin 0.",
+      "hypotheses": "For positive sizes use the ordinary determinant over the coefficient field.",
+      "nonvacuity": "The size-one matrix has exactly the entry Tₘ, so the determinant has the stated shift without any offset.",
+      "quantifiers": "Every nonnegative shift m and size n are used. For positive n the row and column indices both run from zero through n−1.",
+      "scope_and_credit": "Cigler defines this determinant and its conventions immediately before (3.13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exceptional d₀(0)=1/2 gives constant coefficient 1 for every shift. Every coefficient of D₀ is 1.",
+      "clause": "normalized-series",
+      "conclusion": "The formal series uses precisely the original normalization.",
+      "definitions": "The first expression in (3.13) divides the shifted determinant dₘ(n) by twice the unshifted determinant d₀(n) at the same n.",
+      "dependencies": "PowerSeries.mk uses the specified function at each coefficient. Division is in the fraction field, where twice the unshifted determinant is invertible.",
+      "hypotheses": "Cigler’s unshifted evaluation makes 2d₀(n)=2ⁿs^{n choose 2} nonzero over Q(t,s).",
+      "nonvacuity": "At m=1 the first two positive-index coefficients are t/2 and (t²−2s)/2.",
+      "quantifiers": "At every natural shift m the normalized series has one coefficient for each nonnegative determinant size n.",
+      "scope_and_credit": "Cigler’s unshifted evaluation and equation (3.13), p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=0 the factor is 1−y, covering the middle factor of every even shift.",
+      "clause": "lucas-factors",
+      "conclusion": "The recurrence defines the root power sums over Q(t,s). The factor substitutes y=sʲx.",
+      "definitions": "The root sum t and product s give L₀=2, L₁=t and Lᵣ₊₂=tLᵣ₊₁−sLᵣ. Multiplying the two linear root factors gives the stated quadratic.",
+      "dependencies": "Polynomial.C and Polynomial.X give the coefficients and variable of the factor over Q(t,s). The Lucas recurrence evaluates the root sum in the same field.",
+      "hypotheses": "The index k in (3.9) is fixed to zero, so the power of the factor variable in each root factor is one.",
+      "nonvacuity": "Both branches have constant coefficient one. For r>0 the quadratic coefficient before substitution is sʳ, which is nonzero in the fraction field.",
+      "quantifiers": "Each positive index r uses the root product factor, and index zero uses the separate linear factor of (3.9).",
+      "scope_and_credit": "Cigler’s equations (3.7)–(3.9), p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 it is 1−x, which gives U₀=1. At m=1 it is 1−tx+sx².",
+      "clause": "prescribed-product",
+      "conclusion": "The product is the denominator of (3.14), of degree m+1+binom(m+1,3).",
+      "definitions": "The Lean range includes floor(m/2), and the two natural subtractions are exact because 2j≤m.",
+      "dependencies": "Finset.range realizes the inclusive half-range and Finset.prod multiplies the prescribed powers of Polynomial factors.",
+      "hypotheses": "The equation fixes the argument sʲx, the factor index m−2j and the exponent 1+j(m−j) for each term.",
+      "nonvacuity": "The root factors have nonzero top coefficients over Q(t,s).",
+      "quantifiers": "For all m≥0 and all j in the inclusive denominator range.",
+      "scope_and_credit": "Conjecture 3.2, equation (3.14), p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has constant coefficient 1, including at m=0.",
+      "clause": "formal-identity",
+      "conclusion": "Multiplying the quotient identity by the prescribed denominator is equivalent to (3.14).",
+      "definitions": "Polynomial-to-series coercion keeps every coefficient. Since every denominator factor has degree-zero coefficient 1, their product has a formal series inverse.",
+      "dependencies": "The coercion from Polynomial to PowerSeries preserves coefficients and multiplication, and the unit criterion is invertibility of the constant coefficient.",
+      "hypotheses": "The identity is interpreted in Q(t,s)[[x]], where the prescribed denominator is a unit because its constant coefficient equals one.",
+      "nonvacuity": "The constant coefficient fixes U as a nonzero polynomial whenever the identity holds.",
+      "quantifiers": "For each shift m there exists a polynomial numerator U.",
+      "scope_and_credit": "The generic unrestricted bridge identity in Conjecture 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper excludes m=0 from the degree formula and includes m=1, for which the required degree is 2.",
+      "clause": "exact-numerator-degree",
+      "conclusion": "The same numerator must satisfy the series identity and the exact degree.",
+      "definitions": "The nonzero constant coefficient makes ordinary degree agree with natDegree. The binomial formula is retained literally.",
+      "dependencies": "Polynomial.natDegree is the ordinary degree here because the numerator has constant coefficient one. Nat.choose encodes both binomial terms.",
+      "hypotheses": "The degree is measured over the generic coefficient field before specialization.",
+      "nonvacuity": "At m=1 the quadratic coefficient of the prescribed product is zero. The separately compiled disproof derives the contradiction.",
+      "quantifiers": "Every positive shift m has the displayed degree requirement, including m=1. Shift zero has only the series identity.",
+      "scope_and_credit": "The displayed degree immediately below equation (3.14). The symmetry and positivity on p. 13 occur in Conjecture 3.3 for (t,s)=(2,1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b39dcdcd9cd7d6ad1fd29bffcc0cbcdb3a9875bc2f4c11e5034635e8ea958f2",
+  "repository": "lean4human/L4H-20261209-024903-3A3E-CiglerCentralTrinomialHankelConjecture32",
+  "reviewer_operation": "site-review-sp3JZwvHGk6RssdQ2MwgmOrOldWeRvXkm7bOB8zyElI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The actual submitted English and Chinese statements and the two frozen Lean copies account for all of (3.14) and the printed positive-shift degree. The clauses trace the coefficient field, unrestricted path moments, determinant indices and zero-size conventions, normalization, root factors, prescribed product, formal division and exact degree. The separately numbered specialized conjecture has its own numerator conditions.",
+  "source_digest": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f",
+  "target_id": "proposition"
+}

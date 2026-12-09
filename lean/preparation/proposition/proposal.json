@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "take $t,s$ to be independent indeterminates over $\\mathbb Q$",
+      "id": "generic-coefficients",
+      "lean_fragment": "abbrev Cigler32Field := FractionRing (Polynomial (Polynomial ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_n(t,s)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom n{2j}\\binom{2j}j t^{n-2j}s^j",
+      "id": "unrestricted-moments",
+      "lean_fragment": "∑ j ∈ Finset.range (n / 2 + 1),\n    (n.choose (2 * j) : Cigler32Field) * ((2 * j).choose j : Cigler32Field) *\n      cigler32T ^ (n - 2 * j) * cigler32S ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_m(n,t,s)=\\det\\bigl(T_{m+i+j}(t,s)\\bigr)_{0\\le i,j<n}",
+      "id": "shifted-determinants",
+      "lean_fragment": "if m = 0 ∧ n = 0 then 1 / 2\n  else Matrix.det (Matrix.of fun i j : Fin n => cigler32Moment (m + (i : ℕ) + (j : ℕ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_m(x,t,s)=\\sum_{n\\ge0}\\frac{d_m(n,t,s)}{2d_0(n,t,s)}x^n",
+      "id": "normalized-series",
+      "lean_fragment": "PowerSeries.mk fun n => cigler32Hankel m n / (2 * cigler32Hankel 0 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_{0,r}(y,t,s)=(1-\\alpha^r y)(1-\\beta^r y)=1-L_r(t,s)y+s^r y^2\\quad(r>0)",
+      "id": "lucas-factors",
+      "lean_fragment": "if r = 0 then 1 - y\n  else 1 - Polynomial.C (cigler32Lucas r) * y + Polynomial.C (cigler32S ^ r) * y ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_m(x,t,s)=\\frac{U_m(x,t,s)}{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{0,m-2j}(s^jx,t,s)^{1+j(m-j)}}",
+      "id": "prescribed-product",
+      "lean_fragment": "∏ j ∈ Finset.range (m / 2 + 1), cigler32Factor (m - 2 * j) j ^ (1 + j * (m - j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge0$, does there exist a polynomial $U_m(x,t,s)\\in\\mathbb Q(t,s)[x]$ such that",
+      "id": "formal-identity",
+      "lean_fragment": "∀ m : ℕ, ∃ U : Polynomial Cigler32Field,\n    (cigler32Denominator m : PowerSeries Cigler32Field) * cigler32Series m =\n      (U : PowerSeries Cigler32Field)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\deg_x U_m=\\binom m3+\\binom{m-1}2+m+1=\\frac{m^3-m+12}{6}",
+      "id": "exact-numerator-degree",
+      "lean_fragment": "(0 < m → U.natDegree = m.choose 3 + (m - 1).choose 2 + m + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a5c5722553bcd6cfde12a2287b04b6094c82a159",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture prescribes a product of Lucas factors for the denominator and the exact degree of the polynomial obtained by multiplying the normalized series by that product.",
+      "credit": "Johann Cigler, sole author of arXiv:2204.09910v4 (2022), gives the weights and Lucas factors in §3.1 and the moments, zero-shift determinant and normalization on p. 12. He poses the product and exact numerator degree as Conjecture 3.2 on p. 13.",
+      "motivation": "Unrestricted lattice bridges give weighted central trinomial moments. Their shifted Hankel determinants can be normalized by the unshifted family to study their generating series.",
+      "statement": "For each $m\\ge0$, does there exist a polynomial $U_m(x,t,s)\\in\\mathbb Q(t,s)[x]$ such that\n$$\nD_m(x,t,s)=\\frac{U_m(x,t,s)}{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{0,m-2j}(s^jx,t,s)^{1+j(m-j)}}\n$$\nand, for each $m>0$, its degree is exactly\n$$\n\\deg_x U_m=\\binom m3+\\binom{m-1}2+m+1=\\frac{m^3-m+12}{6}\\,?\n$$\nThe quotient is taken in $\\mathbb Q(t,s)[[x]]$. The prescribed denominator has constant coefficient $1$ and degree $(m^3+5m+6)/6$. The identity fixes $U_m(0,t,s)=1$. At $m=0$ it gives $D_0=1/(1-x)$ and $U_0=1$.",
+      "title": "Cigler’s Conjecture 3.2 on Hankel series of weighted central trinomial coefficients"
+    },
+    "zh": {
+      "contribution": "猜想用 Lucas 因子的乘积指定分母，并给出该乘积与归一化级数相乘所得多项式的精确次数。",
+      "credit": "Johann Cigler 是 arXiv:2204.09910v4（2022 年）的唯一作者。他在第 3.1 节给出步权重和 Lucas 因子，在第 12 页给出矩、零位移行列式及归一化，并在第 13 页提出猜想 3.2 的分母乘积和精确分子次数。",
+      "motivation": "无高度限制的格路径给出加权中心三项式矩。用零位移行列式归一化后，可以研究各个位移的 Hankel 行列式生成级数。",
+      "statement": "是否对每个 $m\\ge0$ 都存在多项式 $U_m(x,t,s)\\in\\mathbb Q(t,s)[x]$，使\n$$\nD_m(x,t,s)=\\frac{U_m(x,t,s)}{\\displaystyle\\prod_{j=0}^{\\lfloor m/2\\rfloor}\n A_{0,m-2j}(s^jx,t,s)^{1+j(m-j)}}\n$$\n且对每个 $m>0$，其次数恰为\n$$\n\\deg_x U_m=\\binom m3+\\binom{m-1}2+m+1=\\frac{m^3-m+12}{6}\\,?\n$$\n商在 $\\mathbb Q(t,s)[[x]]$ 中解释。指定分母的常数系数为 $1$，次数为 $(m^3+5m+6)/6$。该恒等式确定 $U_m(0,t,s)=1$。当 $m=0$ 时，式子给出 $D_0=1/(1-x)$ 及 $U_0=1$.",
+      "title": "Cigler 关于加权中心三项式系数的 Hankel 生成级数的猜想 3.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-024903-3A3E-CiglerCentralTrinomialHankelConjecture32",
+  "review_scope": {
+    "boundary_cases": "The empty determinant is 1 at positive shifts. Cigler sets d₀(0)=1/2. At zero shift the numerator is 1, and the degree requirement starts at shift one. The denominator has a linear middle factor at every even shift.",
+    "correspondence": {
+      "conclusion": "The specified product times the normalized series equals a polynomial with the exact displayed degree for each positive shift.",
+      "correspondence": "Interpret the weights as the two polynomial generators in their fraction field. The invertible constant coefficient of the denominator makes multiplication equivalent to formal division.",
+      "definitions": "Equations (3.11)–(3.13) define the unrestricted moments, Hankel determinants and normalized series. Equations (3.7)–(3.9) supply their denominator factors.",
+      "hypotheses": "All natural shifts m and determinant sizes n. The exact-degree condition applies to positive shifts m. The two weights are generic indeterminates.",
+      "reviewer": "site-review-sp3JZwvHGk6RssdQ2MwgmOrOldWeRvXkm7bOB8zyElI",
+      "scope": "The complete conjunction in Conjecture 3.2. The same paper separately gives restricted-path Conjecture 3.1 and specialized central-binomial Conjecture 3.3.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, §3.2, p. 13, Conjecture 3.2, equation (3.14) and the exact-degree assertion below it."
+    },
+    "dependencies": "The frozen target uses Mathlib for determinants, the fraction ring and formal power series. The independently compiled disproof imports the frozen Target and Mathlib tactics.",
+    "domains": "Natural shifts and sizes, matrices indexed by Fin n, and polynomials and formal power series in x over Q(t,s).",
+    "nonvacuity": "Both indeterminates exist in the fraction field, 2d₀(n) is nonzero, and the fixed denominator is a unit in the formal series ring. The refutation uses m=1 with no specialization of the weights.",
+    "preparer": "site-publication-a5c5722553bcd6cfde12a2287b04b6094c82a159",
+    "reviewer": "site-review-sp3JZwvHGk6RssdQ2MwgmOrOldWeRvXkm7bOB8zyElI",
+    "source_sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f",
+    "target_digest": "1fc30a24eb5b74abbd78f9fc739151247f6a0e69c4b041ab1c9fc8fd69f2a11e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2204.09910v4, §3.2, p. 13, Conjecture 3.2, equation (3.14) and the exact numerator degree below it.",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler gives the moment identities, the unshifted determinant evaluation and the normalization on p. 12, and poses the product and exact degree formula as Conjecture 3.2 on p. 13.",
+    "revision": "a5c5722553bcd6cfde12a2287b04b6094c82a159",
+    "sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f"
+  },
+  "source_digest": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f",
+  "sources": {
+    "README.md": {
+      "sha256": "c6425287c3ff29be059a9957bb9e9f855530835692ac38b23453d540d937497f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Localization.FractionRing\nimport Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The two independent weights `t` and `s` lie in the function field ℚ(t,s). -/\nabbrev Cigler32Field := FractionRing (Polynomial (Polynomial ℚ))\n\nnoncomputable def cigler32T : Cigler32Field :=\n  algebraMap (Polynomial (Polynomial ℚ)) Cigler32Field (Polynomial.C Polynomial.X)\n\nnoncomputable def cigler32S : Cigler32Field :=\n  algebraMap (Polynomial (Polynomial ℚ)) Cigler32Field Polynomial.X\n\n/-- (3.11). Choose the `2j` nonhorizontal steps and then the `j` down-steps.\nThese unrestricted bridges have step weights `1`, `s`, and `t` for up, down,\nand horizontal steps. The sum also equals `[z^n](1+t*z+s*z^2)^n`. -/\nnoncomputable def cigler32Moment (n : ℕ) : Cigler32Field :=\n  ∑ j ∈ Finset.range (n / 2 + 1),\n    (n.choose (2 * j) : Cigler32Field) * ((2 * j).choose j : Cigler32Field) *\n      cigler32T ^ (n - 2 * j) * cigler32S ^ j\n\n/-- The shifted Hankel determinants of §3.2, with the exceptional size zero. -/\nnoncomputable def cigler32Hankel (m n : ℕ) : Cigler32Field :=\n  if m = 0 ∧ n = 0 then 1 / 2\n  else Matrix.det (Matrix.of fun i j : Fin n => cigler32Moment (m + (i : ℕ) + (j : ℕ)))\n\n/-- The first expression in (3.13). The evaluation of `d₀` gives the equivalent\ncoefficient `dₘ(n)/(2^n*s^(n.choose 2))`, including at `n = 0`. -/\nnoncomputable def cigler32Series (m : ℕ) : PowerSeries Cigler32Field :=\n  PowerSeries.mk fun n => cigler32Hankel m n / (2 * cigler32Hankel 0 n)\n\n/-- (3.7)–(3.8) in the coefficient field, using the recurrence of the power sums\nof the two roots of `z^2-t*z+s`. -/\nnoncomputable def cigler32Lucas : ℕ → Cigler32Field\n  | 0 => 2\n  | 1 => cigler32T\n  | n + 2 => cigler32T * cigler32Lucas (n + 1) - cigler32S * cigler32Lucas n\n\n/-- (3.9) at `k = 0`, evaluated at `s^j*x`. -/\nnoncomputable def cigler32Factor (r j : ℕ) : Polynomial Cigler32Field :=\n  let y := Polynomial.C (cigler32S ^ j) * Polynomial.X\n  if r = 0 then 1 - y\n  else 1 - Polynomial.C (cigler32Lucas r) * y + Polynomial.C (cigler32S ^ r) * y ^ 2\n\n/-- The prescribed denominator in (3.14), including the linear middle factor\nat even shifts. Its coefficient of degree zero is `1`. -/\nnoncomputable def cigler32Denominator (m : ℕ) : Polynomial Cigler32Field :=\n  ∏ j ∈ Finset.range (m / 2 + 1), cigler32Factor (m - 2 * j) j ^ (1 + j * (m - j))\n\n/-- Cigler's Conjecture 3.2, arXiv:2204.09910v4, p. 13. The formal series\nidentity (3.14) is multiplied by the prescribed denominator. The displayed\ndegree is `((m^3 - m + 12) / 6)` for every positive shift `m`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ U : Polynomial Cigler32Field,\n    (cigler32Denominator m : PowerSeries Cigler32Field) * cigler32Series m =\n      (U : PowerSeries Cigler32Field) ∧\n    (0 < m → U.natDegree = m.choose 3 + (m - 1).choose 2 + m + 1)\n",
+    "state": "preparing",
+    "target_digest": "1fc30a24eb5b74abbd78f9fc739151247f6a0e69c4b041ab1c9fc8fd69f2a11e"
+  },
+  "target_id": "proposition"
+}
